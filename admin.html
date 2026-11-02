@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel — GLOBAL·MZ</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a7d3f'/><text x='16' y='23' font-family='Arial' font-size='19' font-weight='700' fill='white' text-anchor='middle'>G</text></svg>">
+</head>
+<body class="admin-body">
+
+<header class="admin-head">
+  <span class="admin-brand">GLOBAL·MZ <em>painel de itens</em></span>
+  <button class="admin-btn admin-btn-ghost" id="btnLogout" hidden>Sair</button>
+</header>
+
+<main class="admin-main">
+
+  <!-- ===== LOGIN ===== -->
+  <section class="admin-card" id="viewLogin">
+    <h1>Entrar</h1>
+    <p class="admin-sub">Área restrita da equipa.</p>
+    <form id="formLogin" autocomplete="on">
+      <label class="admin-label">
+        <span>Email</span>
+        <input type="email" id="loginEmail" name="email" required autocomplete="username">
+      </label>
+      <label class="admin-label">
+        <span>Senha</span>
+        <input type="password" id="loginPass" name="password" required autocomplete="current-password">
+      </label>
+      <p class="admin-err" id="loginErr" hidden></p>
+      <button class="admin-btn admin-btn-primary" type="submit" id="loginBtn">Entrar</button>
+    </form>
+  </section>
+
+  <!-- ===== PAINEL ===== -->
+  <section id="viewPanel" hidden>
+    <div class="admin-grid">
+
+      <!-- Novo item -->
+      <section class="admin-card">
+        <h2>Novo item</h2>
+        <form id="formItem">
+          <label class="admin-label">
+            <span>Nome / referência do produto *</span>
+            <input type="text" id="itTitle" maxlength="200" required placeholder="ex.: iPhone 15, vestido SHEIN…">
+          </label>
+          <label class="admin-label">
+            <span>Loja</span>
+            <input type="text" id="itStore" maxlength="80" placeholder="ex.: AliExpress">
+          </label>
+          <label class="admin-label">
+            <span>Cliente (interno — não aparece no rastreio)</span>
+            <input type="text" id="itClient" maxlength="120" placeholder="ex.: Ana, Maputo">
+          </label>
+          <label class="admin-label">
+            <span>Nota interna (opcional)</span>
+            <textarea id="itNote" rows="2" maxlength="2000"></textarea>
+          </label>
+          <p class="admin-err" id="itemErr" hidden></p>
+          <button class="admin-btn admin-btn-primary" type="submit" id="itemBtn">Criar item</button>
+        </form>
+        <div class="admin-code" id="newCode" hidden>
+          <span>Código do item — guarde e envie ao cliente:</span>
+          <b id="newCodeVal"></b>
+          <button class="admin-btn admin-btn-ghost admin-btn-sm" id="copyCode" type="button">Copiar</button>
+        </div>
+      </section>
+
+      <!-- Items -->
+      <section class="admin-card">
+        <h2>Itens <button class="admin-btn admin-btn-ghost admin-btn-sm" id="reload" type="button">Atualizar</button></h2>
+        <ul class="admin-items" id="itemList"></ul>
+      </section>
+    </div>
+
+    <!-- Detalhe do item -->
+    <section class="admin-card" id="detailCard" hidden>
+      <div class="admin-detail-top">
+        <div>
+          <span class="admin-detail-title" id="dTitle"></span>
+          <b class="admin-code-inline" id="dCode"></b>
+        </div>
+        <div class="admin-detail-actions">
+          <button class="admin-btn admin-btn-danger admin-btn-sm" id="dDelete" type="button">Apagar item</button>
+          <button class="admin-btn admin-btn-ghost admin-btn-sm" id="dClose" type="button">Fechar</button>
+        </div>
+      </div>
+
+      <div class="admin-timeline" id="dEvents"></div>
+
+      <form id="formEvent" class="admin-event-form">
+        <label class="admin-label">
+          <span>Etapa atual (aparece ao cliente) *</span>
+          <input type="text" id="evStatus" maxlength="140" required placeholder="ex.: Chegou ao armazém dos EUA">
+        </label>
+        <label class="admin-label">
+          <span>Observação (opcional)</span>
+          <textarea id="evNote" rows="2" maxlength="2000" placeholder="ex.: processo de expedição internacional iniciado"></textarea>
+        </label>
+        <p class="admin-err" id="evErr" hidden></p>
+        <button class="admin-btn admin-btn-primary" type="submit" id="evBtn">Adicionar etapa</button>
+      </form>
+    </section>
+  </section>
+
+  <p class="admin-foot"><a href="/">← voltar ao site</a></p>
+</main>
+
+<script src="js/admin.js?v=1" defer></script>
+</body>
+</html>
